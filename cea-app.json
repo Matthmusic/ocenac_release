@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "version": "1.0.0",
+  "app": {
+    "id": "ocenac",
+    "name": "Ocenac",
+    "version": "0.0.1",
+    "description": {
+      "short": "Calcul de réseaux basse tension : câbles, protections, sélectivité, courts-circuits",
+      "long": "Ocenac est un logiciel de calcul de réseaux basse tension (NF C 15-100) : dimensionnement des câbles et des protections, chutes de tension, courts-circuits, sélectivité et filiation, protection des personnes, unifilaire, bibliothèques de câbles et d'appareils. Il ouvre les affaires Caneco (.afr), les recalcule et les compare. Le moteur de calcul est en Rust et l'interface s'affiche dans une fenêtre dédiée, avec mises à jour automatiques."
+    }
+  },
+  "resources": {
+    "logo": {
+      "path": "logo.png",
+      "url": "https://raw.githubusercontent.com/Matthmusic/ocenac_release/main/logo.png"
+    },
+    "icon": {
+      "path": "ocenac.ico",
+      "url": "https://raw.githubusercontent.com/Matthmusic/ocenac_release/main/ocenac.ico"
+    }
+  },
+  "detection": {
+    "windows": {
+      "files": [
+        {
+          "path": "%LOCALAPPDATA%\\Programs\\Ocenac\\Ocenac.exe",
+          "description": "Installation utilisateur"
+        },
+        {
+          "path": "C:\\Program Files\\Ocenac\\Ocenac.exe",
+          "description": "Installation standard 64-bit"
+        }
+      ],
+      "directories": [
+        {
+          "path": "%APPDATA%\\ocenac",
+          "description": "Dossier de données utilisateur"
+        }
+      ]
+    },
+    "priority": "files"
+  },
+  "metadata": {
+    "author": {
+      "name": "Matthmusic",
+      "url": "https://github.com/Matthmusic"
+    },
+    "category": "productivity",
+    "tags": [
+      "electricite",
+      "basse-tension",
+      "caneco",
+      "calcul",
+      "nfc15100"
+    ],
+    "repository": {
+      "type": "github",
+      "url": "https://github.com/Matthmusic/ocenac_release",
+      "branch": "main"
+    },
+    "license": "UNLICENSED",
+    "compatibility": {
+      "os": [
+        "windows"
+      ],
+      "minVersion": "Windows 10"
+    }
+  },
+  "installation": {
+    "type": "installer",
+    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.1-Setup.exe"
+  },
+  "changelog": {
+    "0.0.1": {
+      "date": "2026-12-21",
+      "changes": [
+        "Première version : fenêtre dédiée autour du moteur Ocenac (calcul, interface, bibliothèques), installateur Windows et mises à jour automatiques",
+        "Ouverture, calcul et comparaison des affaires Caneco 5.15 (.afr)",
+        "Bibliothèque de câbles, unifilaire général, fiches circuit, tableau, source et canalisation"
+      ]
+    }
+  }
+}
