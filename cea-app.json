@@ -4,7 +4,7 @@
   "app": {
     "id": "ocenac",
     "name": "Ocenac",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "description": {
       "short": "Calcul de réseaux basse tension : câbles, protections, sélectivité, courts-circuits",
       "long": "Ocenac est un logiciel de calcul de réseaux basse tension (NF C 15-100) : dimensionnement des câbles et des protections, chutes de tension, courts-circuits, sélectivité et filiation, protection des personnes, unifilaire, bibliothèques de câbles et d'appareils. Il ouvre les affaires Caneco (.afr), les recalcule et les compare. Le moteur de calcul est en Rust et l'interface s'affiche dans une fenêtre dédiée, avec mises à jour automatiques."
@@ -69,9 +69,17 @@
   },
   "installation": {
     "type": "installer",
-    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.1-Setup.exe"
+    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.2-Setup.exe"
   },
   "changelog": {
+    "0.0.2": {
+      "date": "2026-12-21",
+      "changes": [
+        "Le MCP d'Ocenac est branché dans Claude Desktop à l'installation et à chaque mise à jour (menu Ocenac pour Claude Code)",
+        "La fenêtre utilise le port 4317 : Claude et la fenêtre travaillent sur la même affaire ; un Ocenac déjà lancé est réutilisé",
+        "Un seul Ocenac à la fois : relancer l'application remet la fenêtre au premier plan"
+      ]
+    },
     "0.0.1": {
       "date": "2026-12-21",
       "changes": [
