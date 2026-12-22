@@ -4,7 +4,7 @@
   "app": {
     "id": "ocenac",
     "name": "Ocenac",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "description": {
       "short": "Calcul de réseaux basse tension : câbles, protections, sélectivité, courts-circuits",
       "long": "Ocenac est un logiciel de calcul de réseaux basse tension (NF C 15-100) : dimensionnement des câbles et des protections, chutes de tension, courts-circuits, sélectivité et filiation, protection des personnes, unifilaire, bibliothèques de câbles et d'appareils. Il ouvre les affaires Caneco (.afr), les recalcule et les compare. Le moteur de calcul est en Rust et l'interface s'affiche dans une fenêtre dédiée, avec mises à jour automatiques."
@@ -69,9 +69,21 @@
   },
   "installation": {
     "type": "installer",
-    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.3-Setup.exe"
+    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.4-Setup.exe"
   },
   "changelog": {
+    "0.0.4": {
+      "date": "2026-12-22",
+      "changes": [
+        "Claude voit votre sélection et la fiche ouverte dans Ocenac, et peut vous amener sur un circuit, un tableau ou une fiche",
+        "Ocenac demande votre accord avant la première modification faite par Claude, puis avant chaque suppression ; l'accord se retire dans la barre du bas",
+        "Saisie : fusible, interrupteur ou contacteur à la place du disjoncteur, import d'un fichier texte de circuits, onduleur d'un tableau, tri, équilibrage des phases",
+        "Calcul : réserve et courants par phase dans les bilans, variateurs, circuits de sécurité, défauts en aval d'un onduleur, choix des petits appareils sous fort courant de court-circuit",
+        "Correction : un câble enterré directement dans le sol reçoit bien sa section et sa protection",
+        "Dossier d'impression plus complet",
+        "Limites connues : le second appareil d'un circuit se saisit mais n'est pas calculé ; Ctrl+Z n'annule pas une modification faite par Claude, il faut lui demander de l'annuler"
+      ]
+    },
     "0.0.3": {
       "date": "2026-12-22",
       "changes": [
