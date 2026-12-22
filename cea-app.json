@@ -4,7 +4,7 @@
   "app": {
     "id": "ocenac",
     "name": "Ocenac",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "description": {
       "short": "Calcul de réseaux basse tension : câbles, protections, sélectivité, courts-circuits",
       "long": "Ocenac est un logiciel de calcul de réseaux basse tension (NF C 15-100) : dimensionnement des câbles et des protections, chutes de tension, courts-circuits, sélectivité et filiation, protection des personnes, unifilaire, bibliothèques de câbles et d'appareils. Il ouvre les affaires Caneco (.afr), les recalcule et les compare. Le moteur de calcul est en Rust et l'interface s'affiche dans une fenêtre dédiée, avec mises à jour automatiques."
@@ -69,9 +69,19 @@
   },
   "installation": {
     "type": "installer",
-    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.2-Setup.exe"
+    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.3-Setup.exe"
   },
   "changelog": {
+    "0.0.3": {
+      "date": "2026-12-22",
+      "changes": [
+        "Synoptique : sélection de plusieurs circuits au rectangle, en glissant avec le clic gauche",
+        "Fiche Source : bloc Liaison actif, choix de 1 à 6 transformateurs, choix guidé dans le catalogue (fichier, isolant, puissance)",
+        "Création d'un jeu de barres depuis le synoptique et contrôle des jeux de barres",
+        "Calcul : section réduite du PE des câbles multiconducteurs, chute de tension et courants à l'origine de la source",
+        "Limite connue : dans une étude neuve à plusieurs transformateurs, les courts-circuits du réseau sont calculés avec une seule source ; une alerte le signale"
+      ]
+    },
     "0.0.2": {
       "date": "2026-12-21",
       "changes": [
