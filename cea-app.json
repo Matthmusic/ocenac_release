@@ -4,7 +4,7 @@
   "app": {
     "id": "ocenac",
     "name": "Ocenac",
-    "version": "0.0.5",
+    "version": "0.0.6",
     "description": {
       "short": "Calcul de réseaux basse tension : câbles, protections, sélectivité, courts-circuits",
       "long": "Ocenac est un logiciel de calcul de réseaux basse tension (NF C 15-100) : dimensionnement des câbles et des protections, chutes de tension, courts-circuits, sélectivité et filiation, protection des personnes, unifilaire, bibliothèques de câbles et d'appareils. Il ouvre les affaires Caneco (.afr), les recalcule et les compare. Le moteur de calcul est en Rust et l'interface s'affiche dans une fenêtre dédiée, avec mises à jour automatiques."
@@ -69,9 +69,20 @@
   },
   "installation": {
     "type": "installer",
-    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.5-Setup.exe"
+    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.6-Setup.exe"
   },
   "changelog": {
+    "0.0.6": {
+      "date": "2026-12-23",
+      "changes": [
+        "Correction importante : un départ raccordé entre deux phases (2P, 400 V) d'une affaire Caneco était calculé comme un départ triphasé ; courant admissible, chute de tension et courts-circuits sont maintenant justes",
+        "Si une affaire contient des départs 2P, rouvrez le fichier .afr d'origine et relisez leurs résultats",
+        "Tableau de tête : plus de fausse alerte de câble ou de calibre quand aucune liaison n'est saisie",
+        "Disponible négatif : indiqué en ampères au nom du tableau, aussi dans le rapport",
+        "Interrupteurs généraux : Ocenac indique que la protection en amont assure les surcharges",
+        "Nouvelle information quand le différentiel est séparé de la protection"
+      ]
+    },
     "0.0.5": {
       "date": "2026-12-23",
       "changes": [
