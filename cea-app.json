@@ -4,7 +4,7 @@
   "app": {
     "id": "ocenac",
     "name": "Ocenac",
-    "version": "0.0.6",
+    "version": "0.0.7",
     "description": {
       "short": "Calcul de réseaux basse tension : câbles, protections, sélectivité, courts-circuits",
       "long": "Ocenac est un logiciel de calcul de réseaux basse tension (NF C 15-100) : dimensionnement des câbles et des protections, chutes de tension, courts-circuits, sélectivité et filiation, protection des personnes, unifilaire, bibliothèques de câbles et d'appareils. Il ouvre les affaires Caneco (.afr), les recalcule et les compare. Le moteur de calcul est en Rust et l'interface s'affiche dans une fenêtre dédiée, avec mises à jour automatiques."
@@ -69,9 +69,24 @@
   },
   "installation": {
     "type": "installer",
-    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.6-Setup.exe"
+    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.7-Setup.exe"
   },
   "changelog": {
+    "0.0.7": {
+      "date": "2026-12-26",
+      "changes": [
+        "Correction importante : dans une affaire Caneco importée, le pouvoir de coupure et la tenue du câble n'étaient pas contrôlés sur les circuits dont la protection est imposée ; un circuit pouvait être affiché conforme à tort. Rouvrez le fichier .afr d'origine et relisez les alertes : rouvrir une étude Ocenac déjà enregistrée ne suffit pas",
+        "Dans une étude déjà faite, des sections, des calibres et des longueurs maximales peuvent changer, souvent vers une section plus petite sur les circuits longs (exemple : 16 A sur 70 m, 2,5 mm² au lieu de 4) : le seuil magnétique est maintenant celui de l'appareil retenu, comme dans Caneco. Comparez avec vos plans et imposez les sections déjà posées",
+        "Une étude conforme avec la 0.0.6 peut ne plus l'être : un disjoncteur dont seul le calibre est saisi, un circuit sans mode de pose ou une étude créée sans source ne sont plus affichés conformes",
+        "Contrôles ajoutés : neutre réduit en régime IT, source de secours surchargée, liaison entre la source et le tableau de tête, harmoniques sur le neutre",
+        "Nouveaux écrans, sur le modèle de Caneco : styles de circuits, options de calcul, informations de l'affaire, cheminements, borniers, tarif (vos propres prix), rangement des armoires, éclairage public. Dossier d'impression plus fourni, avec folios et annexes",
+        "Impression PDF : elle ne reste plus bloquée",
+        "Circuit verrouillé : Claude ne peut plus en changer les valeurs (il peut encore le déplacer ou le supprimer), et Ocenac continue de le contrôler",
+        "Installation : la première installation ne plante plus (code 3221225477). Avant de mettre à jour, enregistrez vos études, celles de Claude comprises : la mise à jour ferme Ocenac même si Claude s'en sert. Relancez Claude ensuite ; si Ocenac est installé pour tous les utilisateurs du poste, redémarrez le poste",
+        "N'ouvrez pas dans une version plus ancienne une étude enregistrée avec celle-ci : elle peut être refusée, ou s'ouvrir avec des circuits affichés conformes à tort. Mettez tous les postes à jour",
+        "Limites connues : quand Ocenac choisit lui-même l'appareil, le résultat peut être moins sévère que Caneco sans alerte ; vérifiez les sections (6 plus petites sur 4 748 circuits essayés), le pouvoir de coupure, la longueur maximale protégée et la sélectivité. Le second appareil d'un circuit et les protections en courant continu ne sont pas vérifiés, l'énergie d'arc n'est pas calculée. L'export .afr n'a pas encore été ouvert dans Caneco, ni le DXF dans un logiciel de dessin"
+      ]
+    },
     "0.0.6": {
       "date": "2026-12-23",
       "changes": [
