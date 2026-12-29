@@ -4,7 +4,7 @@
   "app": {
     "id": "ocenac",
     "name": "Ocenac",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "description": {
       "short": "Calcul de réseaux basse tension : câbles, protections, sélectivité, courts-circuits",
       "long": "Ocenac est un logiciel de calcul de réseaux basse tension (NF C 15-100) : dimensionnement des câbles et des protections, chutes de tension, courts-circuits, sélectivité et filiation, protection des personnes, unifilaire, bibliothèques de câbles et d'appareils. Il ouvre les affaires Caneco (.afr), les recalcule et les compare. Le moteur de calcul est en Rust et l'interface s'affiche dans une fenêtre dédiée, avec mises à jour automatiques."
@@ -69,9 +69,22 @@
   },
   "installation": {
     "type": "installer",
-    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.8-Setup.exe"
+    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.9-Setup.exe"
   },
   "changelog": {
+    "0.0.9": {
+      "date": "2026-12-29",
+      "changes": [
+        "Correction importante, schéma TT : la 0.0.8 pouvait afficher conforme un circuit dont le différentiel, propre ou en amont, est trop retardé. Il est maintenant non conforme dès que le retard atteint le temps de coupure admis par la NF C 15-100. En 230/400 V : 200 ms pour un départ terminal, 5 s pour un départ qui alimente un tableau. Exemple : un départ terminal sans différentiel, dans un tableau dont le départ est retardé de 500 ms. Rouvrez vos études en TT et relisez les alertes et les remarques",
+        "Affaires Caneco importées, en TT : un circuit non modifié peut rester « Circuit conforme » alors que le différentiel en amont est trop retardé ou absent sur l'une des alimentations. Seule une remarque le dit. Elle devient une alerte dès que vous changez une donnée de calcul du circuit ou le retard en amont. Étude enregistrée en .json par la 0.0.8 ou avant : repartez plutôt du fichier .afr d'origine. Si vous l'avez modifiée depuis, gardez-la et relisez les remarques : un retard rallongé peut n'y donner qu'une remarque",
+        "D'autres circuits peuvent devenir non conformes. En TT : protection « Équipotentialité » sans aucun différentiel en amont, départ « sans protection » où un différentiel était resté réglé, arrivée du groupe décrite sans différentiel. Source en TT avec une partie en TN derrière un transformateur BT/BT : départ terminal retardé de plus de 400 ms, en 230/400 V",
+        "Fiche circuit, page « Résultats complémentaires » : le temps de coupure admis (« T max CI ») est maintenant donné pour les départs terminaux en TT. Fiche de conformité du dossier : une ligne compare ce temps au retard, seulement quand le retard est refusé ou à vérifier ; une autre signale un différentiel absent",
+        "Refaites les dossiers en TT imprimés avec la 0.0.8 : pour un circuit sans différentiel propre, la fiche de conformité jugeait les contacts indirects sur le magnétique du disjoncteur. Elle ne le fait plus",
+        "Avant de mettre à jour, enregistrez vos études, celles de Claude comprises, et relancez Claude ensuite. Mettez tous les postes à jour ensemble. La 0.0.8 refuse une étude .json enregistrée par la 0.0.9 à partir d'une affaire Caneco en TT (message « Projet JSON invalide »). Elle ouvre les autres sans avertissement, avec ses anciennes règles : un circuit non conforme peut y redevenir conforme",
+        "Limites en schéma TT, à vérifier vous-même. Prise de terre : sa résistance n'est pas jugée. Groupe raccordé au tableau de tête : un différentiel côté réseau peut être compté aussi pour le groupe, sans remarque. Départ terminal en 230/400 V : un retard de plus de 60 ms mais sous 200 ms ne donne qu'une remarque ; lisez le temps total de coupure dans la documentation du fabricant. Départ qui alimente un tableau : rien n'est signalé sous 5 s. Différentiel réglé sans sensibilité saisie : aucune alerte",
+        "Autres limites : si le schéma n'est pas choisi dans la fiche Source, le calcul se fait en TN, sans alerte, et un circuit sans différentiel peut être affiché conforme. Un circuit importé que seul le groupe alimente peut être refusé à tort. Les limites de la 0.0.8 restent valables, sauf celle sur le retard des différentiels en TT"
+      ]
+    },
     "0.0.8": {
       "date": "2026-12-29",
       "changes": [
