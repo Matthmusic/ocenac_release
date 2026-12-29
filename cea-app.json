@@ -4,7 +4,7 @@
   "app": {
     "id": "ocenac",
     "name": "Ocenac",
-    "version": "0.0.7",
+    "version": "0.0.8",
     "description": {
       "short": "Calcul de réseaux basse tension : câbles, protections, sélectivité, courts-circuits",
       "long": "Ocenac est un logiciel de calcul de réseaux basse tension (NF C 15-100) : dimensionnement des câbles et des protections, chutes de tension, courts-circuits, sélectivité et filiation, protection des personnes, unifilaire, bibliothèques de câbles et d'appareils. Il ouvre les affaires Caneco (.afr), les recalcule et les compare. Le moteur de calcul est en Rust et l'interface s'affiche dans une fenêtre dédiée, avec mises à jour automatiques."
@@ -69,9 +69,26 @@
   },
   "installation": {
     "type": "installer",
-    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.7-Setup.exe"
+    "downloadUrl": "https://github.com/Matthmusic/ocenac_release/releases/latest/download/Ocenac-0.0.8-Setup.exe"
   },
   "changelog": {
+    "0.0.8": {
+      "date": "2026-12-29",
+      "changes": [
+        "Correction importante, pour les circuits créés dans Ocenac : la 0.0.7 pouvait les afficher conformes à tort. Cas trouvés : tableau à deux alimentations, groupe de remplacement dont X”d est saisie, pouvoir de coupure obtenu par association entre deux constructeurs ou à travers un transformateur BT/BT, départ long en schéma IT dont le seul différentiel est en amont, moteur dont l'appareil déclenche au démarrage. Rouvrez vos études et relisez les alertes et les remarques",
+        "Circuits importés d'une affaire Caneco : ils gardent les règles de Caneco. Sous un tableau à deux alimentations, ou en schéma IT avec un différentiel seulement en amont, ils peuvent rester conformes sans alerte : vérifiez vous-même la protection des personnes",
+        "Étude tirée d'un fichier .afr et enregistrée en .json par la 0.0.7 : il y manque des réglages de déclencheur et la justification des câbles sans PE, donc des circuits peuvent passer à tort en non conforme. Rouvrez le fichier .afr d'origine. Si vous avez modifié l'étude depuis, saisissez plutôt ces valeurs dans la fiche circuit",
+        "Dans une étude faite dans Ocenac, des appareils, des sections et des longueurs protégées peuvent changer, parfois vers une section plus petite : appareil choisi par sa référence (exemple : 150 A sur 85 m, 35 mm² au lieu de 50), câbles de moteurs sous un transformateur BT/BT. Comparez avec vos plans et imposez les sections déjà posées",
+        "Nouveaux refus possibles : neutre ou PE imposé plus petit que la phase sur une petite section (exemple : 6 mm² pour 10), différentiel trop retardé en schéma TN, circuit « normal seul » sous un tableau que seul le groupe alimente. Saisissez aussi le réglage magnétique des disjoncteurs réglables : sans lui, Ocenac peut augmenter le PE (exemple : 95 mm² au lieu de 25)",
+        "Fichiers .afr créés par la 0.0.7, étude neuve ou circuits ajoutés à une affaire Caneco : des réglages de déclencheur et des retards pouvaient venir de l'affaire modèle ou d'un autre circuit. Refaites l'export, puis saisissez ou vérifiez ces réglages dans Caneco",
+        "Sécurité : avec la 0.0.7, une étude .json piégée pouvait exécuter un programme dans la fenêtre d'Ocenac ; c'est corrigé. N'ouvrez pas dans la 0.0.7 une étude reçue de l'extérieur. Claude ne peut plus supprimer ni déplacer un circuit verrouillé, et le menu Ocenac (touche Alt) permet de débrancher Ocenac de Claude",
+        "« Enregistrer » réécrit maintenant le fichier .json ouvert, sans redemander son nom : pour garder la version précédente, passez par « Enregistrer sous ». Si l'étude a été modifiée, Ocenac propose de l'enregistrer avant de se fermer",
+        "Choix automatique de l'appareil plus proche de Caneco, et possible dans des catalogues où la 0.0.7 ne trouvait aucun appareil. Les réglages du déclencheur se saisissent dans la fiche circuit ; ils servent quand la sélectivité est lue sur les courbes. Grandes affaires (plus de 1 500 circuits) : recalcul 3 à 5 fois plus rapide",
+        "Unifilaires, à l'écran et au dossier : différentiels, transformateurs BT/BT et onduleurs maintenant indiqués. « Exportation graphique » : unifilaires des tableaux aussi en SVG et en PNG. Nouveaux écrans : « Face avant » des armoires à l'échelle, dessin libre sur les folios annexes, catégories de colonnes du tableur, onglet « Inspecteur » pour modifier les circuits choisis, comparaison de deux fiches de bibliothèque",
+        "Avant de mettre à jour, enregistrez vos études, celles de Claude comprises : la 0.0.7 ne le propose pas. Relancez Claude ensuite. Mettez tous les postes à jour : une étude enregistrée avec la 0.0.8 est refusée par la 0.0.7, ou recalculée avec ses anciennes règles sans avertissement",
+        "Limites connues : quand Ocenac choisit lui-même l'appareil, le résultat peut être moins sévère que Caneco (sur 4 748 circuits essayés, 5 sections plus petites, dont 2 sur un circuit affiché conforme) ; vérifiez les sections, la chute de tension, le pouvoir de coupure, la longueur protégée et la sélectivité. Ne sont pas vérifiés : le second appareil d'un circuit, les protections en courant continu, le retard d'un différentiel en schéma TT, les démarrages simultanés de moteurs ; l'énergie d'arc n'est pas calculée, et l'Ik max peut être trop faible sous un transformateur BT/BT que seul le groupe alimente. Dans les unifilaires exportés en DXF, SVG ou PNG, un texte long peut toucher le départ voisin ; les fichiers .afr créés par cette version n'ont pas encore été ouverts dans Caneco"
+      ]
+    },
     "0.0.7": {
       "date": "2026-12-26",
       "changes": [
